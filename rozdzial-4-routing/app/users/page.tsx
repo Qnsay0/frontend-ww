@@ -1,17 +1,19 @@
-export default async function UsersPage() {
-  await new Promise((resolve) => setTimeout(resolve, 2000));
+import Link from "next/link";
+export default async function UsersList() {
+  await new Promise((resolve) => {
+    setTimeout(resolve, 3000);
+  });
+  //   throw new Error("To jest blad testowy");
   return (
-    <div>
-      <h1>Lista użytkowników</h1>
+    <div className="min-h-[calc(100vh-80px)] flex flex-col justify-center items-center">
+      <h1 className="font-bold text-4xl">User Dashboard</h1>
+      <p className="text-neutral-500">Search for users to view details!</p>
       <ul>
         <li>
-          <a href="/users/1">Użytkownik 1</a>
+          <Link href={"/users/1"}>User 1</Link>
         </li>
         <li>
-          <a href="/users/2">Użytkownik 2</a>
-        </li>
-        <li>
-          <a href="/users/999">Użytkownik 420</a>
+          <Link href={"/users/2"}>User 2</Link>
         </li>
       </ul>
     </div>

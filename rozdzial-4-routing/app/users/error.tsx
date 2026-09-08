@@ -7,14 +7,15 @@ export default function Error({
   reset: () => void;
 }) {
   return (
-    <div className="text-red-700 p-5 ">
-      <h2>Coś poszło nie tak!</h2>
-      <p>{error.message}</p>
+    <div className="flex min-h-screen flex-col gap-3 justify-center items-center">
+      An error occurred: {error.message}
       <button
-        onClick={() => reset()}
-        className="px-1 py-0.5 mt-3 cursor-pointer"
+        className="px-4 py-2 bg-amber-200"
+        onClick={() => {
+          reset();
+        }}
       >
-        Spróbuj ponownie
+        Try again!
       </button>
     </div>
   );

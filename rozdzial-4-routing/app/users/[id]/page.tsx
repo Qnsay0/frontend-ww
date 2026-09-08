@@ -1,21 +1,22 @@
 import { notFound } from "next/navigation";
 
-export default async function UserProfilePage({
+const userDatabase = [{ id: "1", name: "Adam", surname: "Marucha" }];
+export default async function User({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const resolvedParams = await params;
-  const { id } = resolvedParams;
-
-  if (parseInt(id) > 100) {
+  const userId = (await params).id;
+  const user = userDatabase.find((u) => u.id === userId);
+  if (!user) {
     notFound();
   }
 
   return (
-    <div>
-      <h1>Profil użytkownika</h1>
-      <p>ID wybranego użytkownika: {id}</p>
+    <div className="flex flex-col gap-2 justify-center items-center">
+      <h1>Name: {user.name}</h1>
+      <h1>Surname: {user.surname}</h1>
+      <h1>User ID: {user.id}</h1>
     </div>
   );
 }
